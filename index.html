@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAM CRUISE 21 - NEO VOYAGE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neo-yellow': '#E2F64C',
+                        'neo-pink': '#FF5DCD',
+                        'neo-blue': '#58C7F3',
+                        'neo-black': '#121212',
+                        'neo-white': '#F4F4F0',
+                        'neo-purple': '#9D4EDD',
+                        'neo-orange': '#FF9E00'
+                    },
+                    fontFamily: {
+                        'mega': ['"Lexend Mega"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hard': '8px 8px 0px 0px #121212',
+                        'hard-sm': '4px 4px 0px 0px #121212',
+                        'hard-lg': '12px 12px 0px 0px #121212',
+                        'hard-hover': '0px 0px 0px 0px #121212',
+                        'hard-reverse': '-8px 8px 0px 0px #121212',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'marquee-reverse': 'marquee 25s linear infinite reverse',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'glitch': 'glitch 1s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        },
+                        glitch: {
+                            '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                            '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                            '62%': { transform: 'translate(0,0) skew(5deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            cursor: crosshair;
+            overflow-x: hidden;
+            background-color: #F4F4F0;
+            background-image: radial-gradient(#121212 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2F64C;
+            border-left: 4px solid black;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF5DCD;
+            border: 4px solid black;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #121212;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 2px black;
+            color: transparent;
+        }
+        
+        .text-outline-white {
+            -webkit-text-stroke: 2px white;
+            color: transparent;
+        }
+
+        .clip-jagged-top {
+            clip-path: polygon(
+                0% 20px, 5% 0px, 10% 20px, 15% 0px, 20% 20px, 25% 0px, 30% 20px, 
+                35% 0px, 40% 20px, 45% 0px, 50% 20px, 55% 0px, 60% 20px, 65% 0px, 
+                70% 20px, 75% 0px, 80% 20px, 85% 0px, 90% 20px, 95% 0px, 100% 20px, 
+                100% 100%, 0% 100%
+            );
+        }
+
+        .clip-jagged-bottom {
+            clip-path: polygon(
+                0% 0%, 100% 0%, 
+                100% calc(100% - 20px), 95% 100%, 90% calc(100% - 20px), 
+                85% 100%, 80% calc(100% - 20px), 75% 100%, 70% calc(100% - 20px), 
+                65% 100%, 60% calc(100% - 20px), 55% 100%, 50% calc(100% - 20px), 
+                45% 100%, 40% calc(100% - 20px), 35% 100%, 30% calc(100% - 20px), 
+                25% 100%, 20% calc(100% - 20px), 15% 100%, 10% calc(100% - 20px), 
+                5% 100%, 0% calc(100% - 20px)
+            );
+        }
+
+        .blend-multiply {
+            mix-blend-mode: multiply;
+        }
+        
+        .brutalist-card {
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .brutalist-card:hover {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px #121212;
+        }
+
+        .noise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* Custom selection color */
+        ::selection {
+            background: #121212;
+            color: #E2F64C;
+        }
+    </style>
+</head>
+<body class="text-neo-black font-mono relative">
+
+    <!-- Noise Overlay -->
+    <div class="noise-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 border-b-4 border-black bg-neo-white">
+        <div class="flex justify-between items-stretch h-16 md:h-20">
+            <div class="flex items-center px-4 md:px-8 bg-neo-yellow border-r-4 border-black hover:bg-black hover:text-neo-yellow transition-colors duration-300 cursor-pointer group">
+                <span class="font-mega text-xl md:text-3xl font-black tracking-tighter group-hover:animate-glitch">JC21</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex flex-1 justify-end">
+                <a href="#lineup" class="flex items-center px-8 hover:bg-neo-pink border-l-4 border-black font-bold text-lg transition-all hover:underline decoration-4 underline-offset-4">LINEUP</a>
+                <a href="#experience" class="flex items-center px-8 hover:bg-neo-blue border-l-4 border-black font-bold text-lg transition-all hover:underline decoration-4 underline-offset-4">EXPERIENCE</a>
+                <a href="#booking" class="flex items-center px-8 bg-black text-white hover:bg-neo-purple hover:text-black font-bold text-lg transition-all">BOOK NOW</a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobile-menu-btn" class="md:hidden px-6 border-l-4 border-black bg-neo-white active:bg-black active:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="square" stroke-linejoin="miter" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t-4 border-black bg-neo-white absolute w-full">
+            <a href="#lineup" class="block p-4 border-b-4 border-black font-bold hover:bg-neo-pink">LINEUP</a>
+            <a href="#experience" class="block p-4 border-b-4 border-black font-bold hover:bg-neo-blue">EXPERIENCE</a>
+            <a href="#booking" class="block p-4 font-bold bg-neo-black text-white hover:bg-neo-purple hover:text-black">BOOK NOW</a>
+        </div>
+    </nav>
+
+    <!-- Marquee Bar -->
+    <div class="mt-16 md:mt-20 border-b-4 border-black bg-neo-pink overflow-hidden py-2 md:py-3 relative z-30">
+        <div class="whitespace-nowrap animate-marquee flex">
+            <span class="font-mega text-xl md:text-2xl mx-4 font-bold">★ THE ULTIMATE MUSICAL VOYAGE ★ SAILING FROM MIAMI ★ 5 DAYS OF FUNK ★ NO SLEEP TILL LAND ★</span>
+            <span class="font-mega text-xl md:text-2xl mx-4 font-bold">★ THE ULTIMATE MUSICAL VOYAGE ★ SAILING FROM MIAMI ★ 5 DAYS OF FUNK ★ NO SLEEP TILL LAND ★</span>
+            <span class="font-mega text-xl md:text-2xl mx-4 font-bold">★ THE ULTIMATE MUSICAL VOYAGE ★ SAILING FROM MIAMI ★ 5 DAYS OF FUNK ★ NO SLEEP TILL LAND ★</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[90vh] flex flex-col items-center justify-center p-4 overflow-hidden border-b-4 border-black">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-20 right-10 w-32 h-32 md:w-64 md:h-64 bg-neo-blue border-4 border-black shadow-hard animate-float rounded-full z-0"></div>
+        <div class="absolute bottom-20 left-10 w-40 h-40 md:w-80 md:h-80 bg-neo-yellow border-4 border-black shadow-hard-lg animate-spin-slow z-0 rect"></div>
+        
+        <div class="relative z-10 text-center mix-blend-multiply">
+            <p class="font-mono font-bold text-lg md:text-2xl bg-white inline-block px-2 py-1 border-4 border-black shadow-hard mb-6 rotate-[-2deg]">FEB 14-19, 2025</p>
+            <h1 class="font-mega text-6xl md:text-9xl leading-[0.9] font-black tracking-tighter mb-4">
+                <span class="block hover:text-neo-purple transition-colors cursor-default">JAM</span>
+                <span class="block text-outline hover:text-neo-pink transition-colors cursor-default">CRUISE</span>
+                <span class="block text-neo-orange">21</span>
+            </h1>
+            <p class="font-mono max-w-2xl mx-auto text-lg md:text-xl bg-neo-white border-2 border-black p-4 shadow-hard-sm mt-8 rotate-1">
+                A SURREAL FLOATING FESTIVAL EXPERIENCE. PREPARE YOUR MINDS AND EARS.
+            </p>
+        </div>
+
+        <div class="absolute bottom-0 w-full">
+            <svg class="w-full h-16 md:h-24 text-black fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Lineup Section -->
+    <section id="lineup" class="bg-neo-black text-neo-white py-20 relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 border-b-4 border-neo-white pb-4">
+                <h2 class="font-mega text-5xl md:text-7xl text-neo-yellow">LINEUP</h2>
+                <p class="font-mono text-xl mt-4 md:mt-0">PHASE ONE ANNOUNCEMENT</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Headliner Card -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 group relative">
+                    <div class="absolute inset-0 bg-neo-pink translate-x-4 translate-y-4 border-4 border-neo-white"></div>
+                    <div class="relative bg-neo-blue border-4 border-black p-8 h-full flex flex-col justify-between transition-transform hover:-translate-y-2 hover:-translate-x-2 duration-200">
+                        <div class="absolute top-0 right-0 bg-black text-white px-4 py-1 font-mono font-bold">HEADLINER</div>
+                        <h3 class="font-mega text-4xl md:text-6xl text-black leading-none mb-4">GALACTIC FUNK ORCHESTRA</h3>
+                        <div class="flex justify-between items-end">
+                            <span class="font-mono text-black font-bold text-xl">2 SETS</span>
+                            <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Galactic" alt="Band Art" class="w-24 h-24 border-4 border-black bg-white rounded-full grayscale group-hover:grayscale-0 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist Card -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-neo-purple translate-x-2 translate-y-2 border-4 border-neo-white"></div>
+                    <div class="relative bg-white border-4 border-black p-6 h-full transition-transform hover:-translate-y-1 hover:-translate-x-1 duration-200">
+                        <h3 class="font-mega text-2xl text-black mb-2">LETTUCE PRAY</h3>
+                        <p class="font-mono text-gray-600 text-sm mb-4">JAZZ / FUNK / SOUL</p>
+                        <div class="w-full h-4 bg-black group-hover:bg-neo-yellow transition-colors"></div>
+                    </div>
+                </div>
+
+                <!-- Artist Card -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-neo-orange translate-x-2 translate-y-2 border-4 border-neo-white"></div>
+                    <div class="relative bg-white border-4 border-black p-6 h-full transition-transform hover:-translate-y-1 hover:-translate-x-1 duration-200">
+                        <h3 class="font-mega text-2xl text-black mb-2">THE DEEP SEA DIVERS</h3>
+                        <p class="font-mono text-gray-600 text-sm mb-4">PSYCHEDELIC ROCK</p>
+                        <div class="w-full h-4 bg-black group-hover:bg-neo-blue transition-colors"></div>
+                    </div>
+                </div>
+
+                <!-- Artist Card -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-neo-yellow translate-x-2 translate-y-2 border-4 border-neo-white"></div>
+                    <div class="relative bg-white border-4 border-black p-6 h-full transition-transform hover:-translate-y-1 hover:-translate-x-1 duration-200">
+                        <h3 class="font-mega text-2xl text-black mb-2">NEON JELLYFISH</h3>
+                        <p class="font-mono text-gray-600 text-sm mb-4">ELECTRONIC / JAM</p>
+                        <div class="w-full h-4 bg-black group-hover:bg-neo-pink transition-colors"></div>
+                    </div>
+                </div>
+
+                <!-- More Artists -->
+                <div class="col-span-1 md:col-span-2 bg-neo-white border-4 border-black p-8 flex items-center justify-center">
+                    <p class="font-mega text-2xl md:text-4xl text-black text-center animate-pulse">
+                        + 40 MORE ARTISTS <br>
+                        <span class="text-neo-purple">TO BE ANNOUNCED</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Jagged Divider -->
+        <div class="absolute -bottom-1 left-0 w-full h-16 bg-neo-white clip-jagged-bottom"></div>
+    </section>
+
+    <!-- Interactive Experience Section -->
+    <section id="experience" class="py-24 bg-neo-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="font-mega text-5xl md:text-8xl text-center mb-20 relative inline-block left-1/2 -translate-x-1/2">
+                <span class="relative z-10">THE VOYAGE</span>
+                <span class="absolute top-2 left-2 text-neo-blue -z-10 w-full h-full blur-[1px]">THE VOYAGE</span>
+            </h2>
+
+            <!-- Checkerboard Layout -->
+            <div class="flex flex-col gap-20">
+                <!-- Item 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16 group">
+                    <div class="w-full md:w-1/2 relative">
+                        <div class="absolute inset-0 border-4 border-black translate-x-4 translate-y-4 bg-neo-yellow"></div>
+                        <div class="relative border-4 border-black bg-white aspect-video overflow-hidden">
+                            <!-- CSS Graphic for Pool -->
+                            <div class="w-full h-full bg-neo-blue relative">
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-yellow-400 rounded-full border-4 border-black animate-float"></div>
+                                <div class="absolute bottom-0 w-full h-1/3 bg-blue-600 opacity-50 clip-jagged-top"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-left">
+                        <div class="inline-block bg-black text-white px-3 py-1 font-mono text-sm mb-4 rotate-[-3deg]">DECK 12</div>
+                        <h3 class="font-mega text-3xl md:text-5xl mb-6 group-hover:text-neo-blue transition-colors">POOL DECK SESSIONS</h3>
+                        <p class="font-mono text-lg border-l-4 border-black pl-4 leading-relaxed">
+                            Music under the sun and stars. The pool deck is the heart of the ship. Grab a drink, float around, and listen to jams from noon until sunrise.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16 group">
+                    <div class="w-full md:w-1/2 relative">
+                        <div class="absolute inset-0 border-4 border-black -translate-x-4 translate-y-4 bg-neo-pink"></div>
+                        <div class="relative border-4 border-black bg-white aspect-video overflow-hidden flex items-center justify-center bg-neo-black">
+                            <div class="text-neo-white font-mega text-6xl animate-pulse">JAM<br>ROOM</div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-left md:text-right">
+                        <div class="inline-block bg-black text-white px-3 py-1 font-mono text-sm mb-4 rotate-[3deg]">LATE NIGHT</div>
+                        <h3 class="font-mega text-3xl md:text-5xl mb-6 group-hover:text-neo-pink transition-colors">THE JAM ROOM</h3>
+                        <p class="font-mono text-lg border-l-4 md:border-l-0 md:border-r-4 border-black pl-4 md:pr-4 leading-relaxed">
+                            Where legends collaborate. No setlists, no rules. The Jam Room goes until the last person drops. You never know who will show up.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scrolling Text Break -->
+    <div class="bg-neo-yellow border-y-4 border-black py-6 overflow-hidden">
+        <div class="whitespace-nowrap animate-marquee-reverse font-mega text-4xl md:text-6xl font-black text-black">
+            EAT • SLEEP • JAM • REPEAT • EAT • SLEEP • JAM • REPEAT • EAT • SLEEP • JAM • REPEAT •
+        </div>
+    </div>
+
+    <!-- Booking CTA -->
+    <section id="booking" class="py-20 md:py-32 bg-neo-purple relative overflow-hidden">
+        <!-- Decorative Grid -->
+        <div class="absolute inset-0" style="background-image: linear-gradient(#000 2px, transparent 2px), linear-gradient(90deg, #000 2px, transparent 2px); background-size: 40px 40px; opacity: 0.1;"></div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="bg-white border-4 border-black p-8 md:p-16 max-w-4xl mx-auto shadow-hard-lg transform rotate-1">
+                <h2 class="font-mega text-4xl md:text-6xl mb-6 uppercase leading-tight">Don't Miss The Boat</h2>
+                <p class="font-mono text-lg mb-10">Cabins are selling faster than a bass solo. Secure your spot on the Neo Voyage now.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <button class="brutalist-card bg-neo-yellow border-4 border-black px-8 py-4 font-mega text-xl md:text-2xl hover:bg-black hover:text-neo-yellow uppercase">
+                        Book Cabin
+                    </button>
+                    <button class="brutalist-card bg-white border-4 border-black px-8 py-4 font-mega text-xl md:text-2xl hover:bg-neo-blue uppercase">
+                        Payment Plans
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-neo-white border-t-4 border-black pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <h2 class="font-mega text-4xl mb-6 text-neo-pink">JAM CRUISE</h2>
+                    <p class="font-mono text-gray-400 max-w-md">
+                        The world's premier musical cruise experience. Combining the luxury of high-seas travel with the grit of a rock club.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold font-mono text-neo-yellow mb-4 text-xl">LINKS</h4>
+                    <ul class="space-y-2 font-mono">
+                        <li><a href="#" class="hover:bg-white hover:text-black px-1">FAQ</a></li>
+                        <li><a href="#" class="hover:bg-white hover:text-black px-1">CONTACT</a></li>
+                        <li><a href="#" class="hover:bg-white hover:text-black px-1">PRESS</a></li>
+                        <li><a href="#" class="hover:bg-white hover:text-black px-1">MERCH</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold font-mono text-neo-blue mb-4 text-xl">SOCIAL</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 border-2 border-white flex items-center justify-center hover:bg-neo-blue hover:border-black hover:text-black transition-colors">FB</a>
+                        <a href="#" class="w-12 h-12 border-2 border-white flex items-center justify-center hover:bg-neo-pink hover:border-black hover:text-black transition-colors">IG</a>
+                        <a href="#" class="w-12 h-12 border-2 border-white flex items-center justify-center hover:bg-neo-yellow hover:border-black hover:text-black transition-colors">X</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t-2 border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center font-mono text-xs text-gray-500">
+                <p>&copy; 2025 CLOUD 9 ADVENTURES. NO RIGHTS RESERVED. COPY LEFT.</p>
+                <p class="mt-2 md:mt-0">DESIGNED IN THE ETHER</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Random Tilt Effect on Scroll
+        const cards = document.querySelectorAll('.brutalist-card, .group');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add a slight random shake or entrance
+                    const randomTilt = Math.random() * 4 - 2; // -2 to 2 deg
+                    entry.target.style.transform = `rotate(${randomTilt}deg)`;
+                    entry.target.style.opacity = "1";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // Mouse Trail Effect (Simple Box)
+        const cursorBox = document.createElement('div');
+        cursorBox.style.position = 'fixed';
+        cursorBox.style.width = '16px';
+        cursorBox.style.height = '16px';
+        cursorBox.style.border = '2px solid black';
+        cursorBox.style.backgroundColor = 'transparent';
+        cursorBox.style.pointerEvents = 'none';
+        cursorBox.style.zIndex = '9999';
+        cursorBox.style.transition = 'transform 0.1s ease';
+        cursorBox.style.transform = 'translate(-50%, -50%)';
+        document.body.appendChild(cursorBox);
+
+        document.addEventListener('mousemove', (e) => {
+            cursorBox.style.left = e.clientX + 'px';
+            cursorBox.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursorBox.style.backgroundColor = '#FF5DCD';
+            cursorBox.style.transform = 'translate(-50%, -50%) scale(0.8)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursorBox.style.backgroundColor = 'transparent';
+            cursorBox.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+
+    </script>
+</body>
+</html>
